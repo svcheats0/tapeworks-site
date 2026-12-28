@@ -1,0 +1,79 @@
+---
+title: mc.tapeworks.net
+favicon: /mc-favicon.png
+headerImage: /mc-logo.png
+---
+<h1>mc.tapeworks.net</h1>
+<p class="subtitle">24/7 pure vanilla java 26.3 survival — no whitelist, no /tpa or /home, no pay-to-win.</p>
+
+<dl class="info-list">
+  <dt>server ip:</dt>
+  <dd>
+    <code id="server-ip">mc.tapeworks.net</code>
+    <button type="button" id="copy-btn" onclick="copyIp()">copy ip</button>
+  </dd>
+
+  <dt>status:</dt>
+  <dd><span id="server-status">checking...</span></dd>
+
+  <dt>discord:</dt>
+  <dd><a href="https://discord.gg/PKPh7kT42X" target="_blank" rel="noopener">discord.gg/PKPh7kT42X</a></dd>
+</dl>
+
+<hr>
+
+<h2>server info</h2>
+<dl class="info-list">
+  <dt>version:</dt>
+  <dd>java 26.3 (no whitelist)</dd>
+
+  <dt>difficulty:</dt>
+  <dd>hard (25% player sleep)</dd>
+
+  <dt>world border:</dt>
+  <dd>50,000 x 50,000</dd>
+
+  <dt>map resets:</dt>
+  <dd>never (forever world, your builds stay permanently)</dd>
+
+  <dt>gameplay:</dt>
+  <dd>pure vanilla mechanics (tnt duping &amp; bedrock breaking enabled, no /tpa or /home)</dd>
+
+  <dt>protection:</dt>
+  <dd>coreprotect block logging &amp; anti-xray (no land claim plugins)</dd>
+</dl>
+
+<hr>
+
+<h2>rules</h2>
+<ol class="rules-list">
+  <li>no griefing, stealing, or uninvited pvp</li>
+  <li>no x-ray, hacked clients, or lag machines (performance &amp; visual mods like sodium, iris, litematica, and minimaps are fine)</li>
+  <li>just use common sense — if you ruin the server you get banned</li>
+</ol>
+
+<script>
+  function copyIp() {
+    const ip = document.getElementById("server-ip").textContent;
+    const btn = document.getElementById("copy-btn");
+    navigator.clipboard.writeText(ip).then(() => {
+      btn.textContent = "copied!";
+      setTimeout(() => { btn.textContent = "copy ip"; }, 2000);
+    });
+  }
+
+  // Remember to replace the URL inside fetch() with your actual API URL (without spaces)
+  fetch("https:// api . mcsrvstat . us / 3 / mc.tapeworks.net".replace(/\s+/g, ""))
+    .then(res => res.json())
+    .then(data => {
+      const statusEl = document.getElementById("server-status");
+      if (data.online) {
+        statusEl.innerHTML = `<span style="color: green; font-weight: 500;">● online (${data.players.online} / ${data.players.max} players)</span>`;
+      } else {
+        statusEl.innerHTML = `<span style="color: red; font-weight: 500;">● offline</span>`;
+      }
+    })
+    .catch(() => {
+      document.getElementById("server-status").textContent = "unavailable";
+    });
+</script>

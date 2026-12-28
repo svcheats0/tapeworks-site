@@ -1,0 +1,10 @@
+{
+  "name": "Tapeworks",
+  "defaultFavicon": "/favicon.png",
+  "defaultLogo": "/logo.png",
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "Minecraft", "url": "/mc/" },
+    { "label": "About", "url": "/about/" }
+  ]
+}
